@@ -240,5 +240,45 @@ else:
             st.markdown(message["content"])
 
     prompt = st.chat_input("Converse com a NEXUS...")
+    
+if prompt:
+    messages.append({
+        "role": "user",
+        "content": prompt
+    })
+
+    if len(messages) == 1:
+        conversation["title"] = prompt[:28]
+
+    with st.chat_message("user"):
+        st.markdown(prompt)
+
+    with st.chat_message("assistant"):
+        with st.spinner("NEXUS está pensando..."):
+            try:
+                mensagens_ia = [SYSTEM_PROMPT] + messages
+
+                if modelo_escolhido == "NEXUS Llama 3.2":
+                    resposta = perguntar_ollama(mensagens_ia)
+
+                elif modelo_escolhido == "Claude API":
+                    resposta = perguntar_claude(mensagens_ia)
+
+                else:
+                    resposta = (
+                        "Para usar o Claude gratuito, "
+                        "clique em 'Abrir Claude gratuito' no menu lateral."
+                    )
+
+                st.markdown(resposta)
+
+                messages.append({
+                    "role": "assistant",
+                    "content": resposta
+                })
+
+            except Exception as erro:
+                st.error(f"Erro ao consultar a inteligência artificial: {erro}")
+
 
     
