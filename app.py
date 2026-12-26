@@ -158,11 +158,9 @@ with st.sidebar:
     st.markdown("### 🧠 Escolher inteligência")
 
     modelo_escolhido = st.selectbox(
-        "Modelo",
-        [
-            "NEXUS Llama 3.2",
-        ]
-    )
+    "Modelo",
+    ["NEXUS Llama 3.2"]
+)
 
     if modelo_escolhido == "Claude Web (gratuito)":
         st.link_button(
