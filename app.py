@@ -2,7 +2,7 @@
 import streamlit as st
 import requests
 import json
-from nexus_ias import perguntar_ollama, perguntar_claude
+from nexus_ias import perguntar_ollama
 from pathlib import Path
 from datetime import datetime
 
