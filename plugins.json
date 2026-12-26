@@ -1,0 +1,41 @@
+﻿{
+  "nome": "NEXUS AI",
+  "versao": "2.0",
+  "plugins": [
+    {
+      "id": "nexus_code",
+      "nome": "NEXUS CODE",
+      "categoria": "programacao",
+      "descricao": "Programação, criação de sites e aplicativos",
+      "ativo": true
+    },
+    {
+      "id": "comfyui",
+      "nome": "ComfyUI",
+      "categoria": "imagens",
+      "descricao": "Criação e edição de imagens com inteligência artificial",
+      "ativo": false
+    },
+    {
+      "id": "video_ai",
+      "nome": "Video AI",
+      "categoria": "videos",
+      "descricao": "Geração de vídeos com inteligência artificial",
+      "ativo": false
+    },
+    {
+      "id": "kdenlive",
+      "nome": "Kdenlive",
+      "categoria": "edicao",
+      "descricao": "Edição de vídeos",
+      "ativo": false
+    },
+    {
+      "id": "ffmpeg",
+      "nome": "FFmpeg",
+      "categoria": "edicao",
+      "descricao": "Processamento e conversão de vídeos",
+      "ativo": false
+    }
+  ]
+}
