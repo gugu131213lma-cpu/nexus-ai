@@ -1,12 +1,23 @@
 
+
 import os
+import streamlit as st
 from groq import Groq
+
 
 def perguntar_ollama(mensagens):
     chave = os.getenv("GROQ_API_KEY")
 
     if not chave:
-        raise ValueError("Chave GROQ_API_KEY não configurada.")
+        try:
+            chave = st.secrets["GROQ_API_KEY"]
+        except Exception:
+            chave = None
+
+    if not chave:
+        raise ValueError(
+            "Chave GROQ_API_KEY não configurada no Streamlit Cloud."
+        )
 
     cliente = Groq(api_key=chave)
 
@@ -18,6 +29,7 @@ def perguntar_ollama(mensagens):
     )
 
     return resposta.choices[0].message.content
+
 
 def perguntar_claude(mensagens):
     raise ValueError(
