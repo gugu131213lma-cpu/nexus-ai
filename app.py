@@ -161,12 +161,6 @@ with st.sidebar:
     "Modelo",
     ["NEXUS Llama 3.2"]
 )
-
-    if modelo_escolhido == "Claude Web (gratuito)":
-        st.link_button(
-            "Abrir Claude gratuito",
-            "https://claude.ai/"
-        )
         
 # PÁGINA DE PLUGINS
 if pagina == "Plugins":
