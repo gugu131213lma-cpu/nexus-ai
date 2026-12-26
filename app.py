@@ -161,8 +161,6 @@ with st.sidebar:
         "Modelo",
         [
             "NEXUS Llama 3.2",
-            "Claude API",
-            "Claude Web (gratuito)"
         ]
     )
 
