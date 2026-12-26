@@ -1,49 +1,25 @@
-import os
-import requests
-import anthropic
 
+import os
+from groq import Groq
 
 def perguntar_ollama(mensagens):
-    resposta = requests.post(
-        "http://localhost:11434/api/chat",
-        json={
-            "model": "llama3.2:3b",
-            "messages": mensagens,
-            "stream": False
-        },
-        timeout=240
-    )
-    resposta.raise_for_status()
-    return resposta.json()["message"]["content"]
-
-
-def perguntar_claude(mensagens):
-    chave = os.getenv("ANTHROPIC_API_KEY")
+    chave = os.getenv("GROQ_API_KEY")
 
     if not chave:
-        raise ValueError("Chave da API do Claude não configurada.")
+        raise ValueError("Chave GROQ_API_KEY não configurada.")
 
-    cliente = anthropic.Anthropic(api_key=chave)
+    cliente = Groq(api_key=chave)
 
-    sistema = "\n".join(
-        m["content"] for m in mensagens
-        if m["role"] == "system"
+    resposta = cliente.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=mensagens,
+        temperature=0.7,
+        max_tokens=2048
     )
 
-    historico = [
-        {"role": m["role"], "content": m["content"]}
-        for m in mensagens
-        if m["role"] in ("user", "assistant")
-    ]
+    return resposta.choices[0].message.content
 
-    resposta = cliente.messages.create(
-        model="claude-sonnet-5-6",
-        max_tokens=2048,
-        system=sistema,
-        messages=historico
-    )
-
-    return "".join(
-        bloco.text for bloco in resposta.content
-        if bloco.type == "text"
+def perguntar_claude(mensagens):
+    raise ValueError(
+        "Claude API ainda não foi configurado."
     )
